@@ -131,6 +131,8 @@ Lo que no se puede reconstruir desde los assets (`seq` y `ingestion_time` del bu
 7. **`config` del inventario:** los valores del §2; el σ del GPS es el del escenario (1,5 m), no el 1,53 medido que hoy usa el monitor.
 
 ## 10. Arrancar un worker antes de que haya ejercicio
+Aquí «worker» es el proceso que consume un asset por la API (en CITADEL, el worker del SDK con su mediador), no una pieza de IA.
+
 Un worker puede arrancar antes de que se cargue un escenario. Mientras no lo hay:
 - `GET /assets` da `200` con `{"scenario_loaded": false, "assets": []}`.
 - `GET /assets/{id}` da **`404` con `{"detail": "no scenario is loaded"}`** (la ficha sale del escenario). Un asset que no existe también es 404, pero con `{"detail": "unknown asset: 'x'"}`.
